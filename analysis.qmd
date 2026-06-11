@@ -1,0 +1,30 @@
+---
+title: "Recruits"
+author: "Harshil Kurapati"
+format: html
+execute:
+  echo: false
+---
+
+```{r}
+#| message: false
+library(tidyverse)
+library(primer.tutorials)
+```
+
+```{r}
+recruits |>
+  ggplot(aes(x = height, fill = sex)) +
+  geom_density(alpha = 0.5) +
+  labs(
+    title = "Height distribution of recruits by sex",
+    subtitle = "Males are taller on average than females",
+    x = "Height (cm)",
+    y = "Density",
+    fill = "Sex",
+    caption = "Source: primer.tutorials::recruits"
+  ) +
+  theme_minimal()
+```
+
+Height varies systematically by sex among young adults, making sex a useful covariate when predicting recruit heights. This analysis uses a 50-row sample from the NHANES survey, collected by the CDC, to estimate the average height of male and female USMC recruits.
