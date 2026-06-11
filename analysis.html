@@ -82,7 +82,25 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </div>
-<p>Height varies systematically by sex among young adults, making sex a useful covariate when predicting recruit heights. This analysis uses a 50-row sample from the NHANES survey, collected by the CDC, to estimate the average height of male and female USMC recruits.</p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 2
+  sex        n
+  &lt;chr&gt;  &lt;int&gt;
+1 Female    10
+2 Male      40</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 7
+  term        estimate std.error statistic  p.value conf.low conf.high
+  &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+1 (Intercept)   166.        2.02     81.9  3.07e-53   162.       170. 
+2 sexMale         8.89      2.26      3.93 2.75e- 4     4.34      13.4</code></pre>
+</div>
+</div>
+<p>Height varies systematically by sex among young adults, making sex a useful covariate when predicting recruit heights. This analysis uses a 50-row sample from the NHANES survey, collected by the CDC, to estimate the average height of male and female USMC recruits. However our model may be limited because NHANES oversamples certain demographic groups and the data spans 25 years during which height trends may have shifted. We model height in centimeters as a linear function of sex. The model estimates that male recruits are on average about 8.9 centimeters taller than female recruits.</p>
 
 </main>
 <!-- /main column -->

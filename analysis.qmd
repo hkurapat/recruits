@@ -10,6 +10,8 @@ execute:
 #| message: false
 library(tidyverse)
 library(primer.tutorials)
+library(tidymodels)
+library(broom)
 ```
 
 ```{r}
@@ -27,4 +29,19 @@ recruits |>
   theme_minimal()
 ```
 
-Height varies systematically by sex among young adults, making sex a useful covariate when predicting recruit heights. This analysis uses a 50-row sample from the NHANES survey, collected by the CDC, to estimate the average height of male and female USMC recruits.
+```{r}
+recruits |> count(sex)
+```
+
+```{r}
+#| cache: true
+fit_recruits <- linear_reg() |>
+  set_engine("lm") |>
+  fit(height ~ sex, data = recruits)
+```
+
+```{r}
+tidy(fit_recruits, conf.int = TRUE)
+```
+
+Height varies systematically by sex among young adults, making sex a useful covariate when predicting recruit heights. This analysis uses a 50-row sample from the NHANES survey, collected by the CDC, to estimate the average height of male and female USMC recruits. However our model may be limited because NHANES oversamples certain demographic groups and the data spans 25 years during which height trends may have shifted. We model height in centimeters as a linear function of sex. The model estimates that male recruits are on average about 8.9 centimeters taller than female recruits.
